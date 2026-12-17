@@ -29,16 +29,18 @@ All data is stored in **in-memory JavaScript arrays and objects** (`posts = []`,
 
 ## 🚀 How to Run the Project Locally
 
-### Step 1: Clone or Open the Workspace
-Open terminal in the project directory:
+### Step 1: Clone the Repository
+Clone the repository and open its project directory:
 ```bash
-cd "c:\Users\DELL\OneDrive\Desktop\BEE-2 (insta clone)"
+git clone https://github.com/JAYANTPARIHAR-CODER/ConnectsUp.git
+cd ConnectsUp
 ```
 
 ### Step 2: Start the Backend Server (Port 3000)
-Open a terminal window:
+In the project directory, open a terminal window:
 ```bash
 cd backend
+npm install
 npm start
 ```
 *The server will start listening at `http://localhost:3000` with pre-loaded demo users and posts.*
@@ -73,7 +75,7 @@ You can also click **"Sign Up"** to create a brand new user on the fly.
 ## 📁 Project Architecture & File Structure
 
 ```text
-BEE-2 (insta clone)/
+ConnectsUp/
 ├── backend/
 │   ├── data.js           # In-memory arrays: users, posts, comments, stories, reels, messages
 │   ├── server.js         # Plain Node.js HTTP server: manual routing, CORS, file upload handling
