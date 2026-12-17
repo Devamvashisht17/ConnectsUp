@@ -5,7 +5,7 @@ import PostCard from "../components/Feed/PostCard";
 import FollowingSidebar from "../components/Feed/FollowingSidebar";
 import Loader from "../components/Common/Loader";
 import EmptyState from "../components/Common/EmptyState";
-import { Sparkles, Compass } from "lucide-react";
+import { Compass } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function HomePage() {
@@ -17,13 +17,6 @@ export default function HomePage() {
     try {
       const res = await api.getFeed();
       if (res.success) {
-        console.log("API FEED RESPONSE:", res.posts);
-
-        console.log(
-          "POST CAPTIONS:",
-          res.posts.map((post) => post.caption),
-        );
-
         setPosts(res.posts || []);
       }
     } catch (err) {
