@@ -16,7 +16,7 @@ import {
   PinOff,
   Archive,
 } from "lucide-react";
-import { api } from "../../services/api";
+import { api, resolveMediaUrl } from "../../services/api";
 import { useAuth } from "../../context/AuthContext";
 import { useToast } from "../../context/ToastContext";
 import Avatar from "../Common/Avatar";
@@ -51,9 +51,7 @@ export default function PostCard({ post, onDelete, onUpdate }) {
         ];
   const currentImage = images[currentImgIndex];
 
-  const imageSrc = currentImage.startsWith("http")
-    ? currentImage
-    : `http://localhost:3000${currentImage}`;
+  const imageSrc = resolveMediaUrl(currentImage);
   const isOwner = user?.id === post.userId;
 
   // Toggle Like

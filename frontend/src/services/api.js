@@ -3,7 +3,39 @@
  * Wraps Fetch API with authentication token handling and JSON serialization.
  */
 
-const BASE_URL = "/api";
+const API_ORIGIN = (import.meta.env?.VITE_API_URL || "").replace(/\/+$/, "");
+const BASE_URL = API_ORIGIN ? `${API_ORIGIN}/api` : "/api";
+
+export function resolveMediaUrl(url) {
+  if (!url) return "";
+  if (
+    url.startsWith("http://") ||
+    url.startsWith("https://") ||
+    url.startsWith("data:") ||
+    url.startsWith("blob:")
+  ) {
+    return url;
+  }
+  return API_ORIGIN ? `${API_ORIGIN}${url.startsWith("/") ? "" : "/"}${url}` : url;
+}
+
+export function getWebSocketOrigin() {
+  const configuredWs = (import.meta.env?.VITE_WS_URL || "").replace(/\/+$/, "");
+  if (configuredWs) {
+    return configuredWs;
+  }
+  if (API_ORIGIN) {
+    if (API_ORIGIN.startsWith("https://")) {
+      return `wss://${API_ORIGIN.slice("https://".length)}`;
+    }
+    if (API_ORIGIN.startsWith("http://")) {
+      return `ws://${API_ORIGIN.slice("http://".length)}`;
+    }
+    return API_ORIGIN;
+  }
+  const protocol = window.location.protocol === "https:" ? "wss:" : "ws:";
+  return `${protocol}//${window.location.host}`;
+}
 
 function getToken() {
   return sessionStorage.getItem("connectup_token") || "";

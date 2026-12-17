@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useRef, useState, useCallback } from 'react';
 import { useAuth } from './AuthContext';
 import { useToast } from './ToastContext';
+import { getWebSocketOrigin } from '../services/api';
 
 const SocketContext = createContext(null);
 
@@ -40,9 +41,7 @@ export function SocketProvider({ children }) {
     const connect = () => {
       if (isCleanedUp) return;
 
-      const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:';
-      const host = window.location.host;
-      const wsUrl = `${protocol}//${host}/ws?token=${encodeURIComponent(token)}`;
+      const wsUrl = `${getWebSocketOrigin()}/ws?token=${encodeURIComponent(token)}`;
 
       const ws = new WebSocket(wsUrl);
       socketRef.current = ws;
